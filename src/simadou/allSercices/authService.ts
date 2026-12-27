@@ -3,7 +3,7 @@ import { toast } from 'sonner'
 import type { Personnel } from '../allTypes'
 
 export interface LoginCredentials {
-  id_personnel_perso: string
+  email: string
   password: string
 }
 

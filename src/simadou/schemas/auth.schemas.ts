@@ -29,13 +29,14 @@ export const PasswordSchema = z
 // Login
 
 export const LoginSchema = z.object({
-  personal_id : z
-  .string()
-  .min(3 , "Identifiant trop court"),
+  email: z.email({
+    error: (iss) =>
+      iss.input === '' ? 'Veuillez entrer votre email' : 'Entrez une adresse email valide',
+  }),
 
-  password : z
-  .string()
-  .min(6,"Mot de passe trop court")
+  password: z
+    .string()
+    .min(6, "Mot de passe trop court"),
 })
 
 export type LoginInput = z.infer<typeof LoginSchema>
