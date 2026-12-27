@@ -8,8 +8,8 @@ import { TitrePersonnel } from "./titrePersonnel";
 
 export interface Personnel extends Record<string, unknown> {
   n_personnel?: number;
-  is_admin : boolean;
-  is_password_set : boolean;
+  is_admin: boolean;
+  is_password_set: boolean;
   id_personnel_perso?: string;
   titre_personnel?: TitrePersonnel | null;
   nom_perso?: string;
@@ -29,6 +29,6 @@ export interface Personnel extends Record<string, unknown> {
   ugl_perso?: string | null;
   projet_active_perso?: ProjetActivePerso[];
   pass?: string;
-  password_last_modified : string
-  personnel_profile_picture : string | null
+  password_last_modified: string
+  personnel_profile_picture: string | null
 }

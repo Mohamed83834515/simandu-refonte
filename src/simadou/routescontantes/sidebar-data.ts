@@ -80,7 +80,7 @@ export const sidebarData: SidebarData = {
             //   icon: Handshake,
             // },
             {
-              title: 'Cadre Organique du MINAGRI',
+              title: 'Cadre Organique du MA',
               url: '/parametrage/plans-de-site',
               icon: ClipboardList,
             },
@@ -103,12 +103,12 @@ export const sidebarData: SidebarData = {
           icon: FileStack,
           items: [
             {
-              title: 'Liste des politiques et stratégies',
+              title: 'Liste des plans stratégiques',
               url: '/programme/liste',
               icon: FileStack,
             },
             {
-              title: 'Cadre analytique',
+              title: 'CDMT',
               url: '/programme/cadre-analytique',
               icon: BarChart2,
             },
@@ -132,7 +132,7 @@ export const sidebarData: SidebarData = {
 
         // ── Programmation ─────────────────────────────────────
         {
-          title: 'Programmation',
+          title: 'Planification',
           icon: CalendarDays,
           items: [
 
@@ -152,7 +152,7 @@ export const sidebarData: SidebarData = {
               icon: List,
             },
             {
-              title: 'PPMS',
+              title: 'Plan de passation des marchés',
               url: '/programmation/ppms',
               icon: FileStack,
             },
@@ -194,8 +194,13 @@ export const sidebarData: SidebarData = {
               icon: Eye,
             },
             {
+              title: "Suivi du Plan de passation des marchés",
+              url: "/suivi-resultats/suivi-ppm",
+              icon: FileStack,
+            },
+            {
               title: 'Cartographie',
-              url: 'https://guinee.sygcip.com/',
+              url: '/suivi-resultats/cartographie',
               icon: MapPin,
             },
           ],
@@ -212,17 +217,17 @@ export const sidebarData: SidebarData = {
               icon: ClipboardList,
             },
             {
-              title: 'État des activités',
+              title: 'Avancement des activités',
               url: '/rapport/etat-des-activites',
               icon: ListChecks,
             },
             {
-              title: 'Décaissement',
+              title: 'Suivi budgétaire',
               url: '/rapport/decaissement',
               icon: Wallet,
             },
             {
-              title: 'Indicateurs',
+              title: 'Suivi des indicateurs',
               url: '/rapport/indicateurs',
               icon: LineChart,
             },

@@ -20,10 +20,25 @@ const versionPtbaService = {
   ): Promise<VersionPtbasProjetsResponse> {
     const params =
       codeProjet?.trim()
-        ? { code_projet: codeProjet.trim() }
+        ? { projet: codeProjet.trim() }
         : undefined
 
     return apiClient.request(`${ENDPOINT}${idVersion}/ptbas-projets/`, {
+      method: "GET",
+      params,
+    });
+  },
+
+  async getPtbasProjetStats(
+    idVersion: number,
+    codeProgramme?: string,
+  ): Promise<VersionPtbasProjetsResponse> {
+    const params =
+      codeProgramme?.trim()
+        ? { programme: codeProgramme.trim() }
+        : undefined
+
+    return apiClient.request(`${ENDPOINT}${idVersion}/ptbas-projets-by-programme/`, {
       method: "GET",
       params,
     });

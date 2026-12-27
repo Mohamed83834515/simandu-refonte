@@ -13,7 +13,7 @@ import {
     useGetAvancementParComposantes,
     useGetTachesActiviteByUgl,
 } from '@/simadou/allHooks/admin/dashboardProgrammeHooks'
-import { useGetPtbasProjetsByVersion } from '@/simadou/allHooks/admin/ptbaProjetHooks'
+import { useGetPtbasProjetsByVersionWithStats } from '@/simadou/allHooks/admin/ptbaProjetHooks'
 import { formatNumber } from '@/simadou/allSercices/montantFormater'
 import type { ProjetDashboardSource } from '@/simadou/allTypes/dashboardProjet'
 import {
@@ -32,6 +32,8 @@ import StatCard from './StatCard'
 import AvancementDirectionChart from './AvancementDirectionChart'
 import AvancementTachesPlanSiteChart from './AvancementTachesPlanSiteChart'
 import AvancementComposanteChart from './Avancementcomposantechart'
+import { useGetNiveauxCadreAnalytique } from '@/simadou/allHooks/admin/cadreAnalytiqueHooks'
+import { TableLoadingOverlay } from '@/Global/Generic/table-loading-overlay'
 
 
 // ─── Dashboard principal ───────────────────────────────────────────────────────
@@ -41,7 +43,7 @@ const DashboardPage: React.FC = () => {
 
     const codeProgramme = useActiveProgrammeCode()
     const idProgramme = useActiveProgrammeId()
-    const { data: projets = [] } = useGetProjets()
+    const { data: projets = [], isLoading: isLoadingProjets } = useGetProjets()
     const { data: avancement_directions = [] } = useGetAvancementDirections()
 
     const { data: versions = [] } = useGetVersions()
@@ -68,8 +70,21 @@ const DashboardPage: React.FC = () => {
 
     const selectedVersionId = selectedVersion?.id_version_ptba
     const composanteSelectedVersionId = composanteSelectedVersion?.id_version_ptba
-    const { data: avancementComposantesNiveau2 = [] } = useGetAvancementParComposantes(2, composanteSelectedVersionId)
-    const { data: avancementComposantesNiveau3 = [] } = useGetAvancementParComposantes(3, composanteSelectedVersionId)
+    const { data: niveauxCadreAnalytique = [] } = useGetNiveauxCadreAnalytique()
+
+    // Calculé seulement quand niveauxCadreAnalytique est chargé (length > 0)
+    // → undefined force enabled=false dans useGetAvancementParComposantes
+    const niveauAvantDernier = niveauxCadreAnalytique.length > 0
+        ? niveauxCadreAnalytique.length - 1
+        : undefined
+    const niveauDernier = niveauxCadreAnalytique.length > 0
+        ? niveauxCadreAnalytique.length
+        : undefined
+
+    // Ces deux hooks ne partent qu'une fois niveauX > 0 ET composanteSelectedVersionId > 0
+    const { data: avancementComposantesNiveau2 = [] } = useGetAvancementParComposantes(niveauAvantDernier, composanteSelectedVersionId)
+    const { data: avancementComposantesNiveau3 = [] } = useGetAvancementParComposantes(niveauDernier, composanteSelectedVersionId)
+
     const activitesDirectionVersionId =
         activitesDirectionSelectedVersion?.id_version_ptba
 
@@ -77,9 +92,10 @@ const DashboardPage: React.FC = () => {
         () => buildProjetDashboardRows(projets as ProjetDashboardSource[]),
         [projets]
     )
-    const { data: ptbasProjetsData } = useGetPtbasProjetsByVersion(selectedVersionId)
+    const { data: ptbasProjetsData } = useGetPtbasProjetsByVersionWithStats(selectedVersionId, codeProgramme)
     const { data: tachesByUgl = [] } =
         useGetTachesActiviteByUgl(activitesDirectionVersionId)
+
 
     const activitesDirectionChartData = useMemo(
         () => buildAvancementTachesUglChartData(tachesByUgl),
@@ -268,7 +284,7 @@ const DashboardPage: React.FC = () => {
 
                 {/* Carte 3 : PAO Département */}
                 <StatCard
-                    title={`PAO ${paoMinagriStats.annee} du MMAFP`}
+                    title={`PAO ${paoMinagriStats.annee} du MA`}
                     color='purple'
                     rows={[
                         {
@@ -319,10 +335,13 @@ const DashboardPage: React.FC = () => {
             </div>
 
             {/* ── Tableau des projets ── */}
-            <ProjectTable
-                projets={projetRowsFiltered}
-                pageSize={10}
-            />
+            <div style={{ position: 'relative' }}>
+                {isLoadingProjets && <TableLoadingOverlay />}
+                <ProjectTable
+                    projets={projetRowsFiltered}
+                    pageSize={10}
+                />
+            </div>
             <AvancementComposanteChart
                 niveau2Data={avancementComposantesNiveau2}
                 niveau3Data={avancementComposantesNiveau3}
