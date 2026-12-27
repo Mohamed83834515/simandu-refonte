@@ -37,15 +37,14 @@ export function UserAuthForm({
   const form = useForm<LoginInput>({
     resolver: zodResolver(LoginSchema),
     defaultValues: {
-      personal_id: '',
+      email: '',
       password: '',
     },
   })
 
   function onSubmit(data: LoginInput) {
-    login({id_personnel_perso : data.personal_id , password : data.password})
-
-   }
+    login({ email: data.email, password: data.password })
+  }
 
   return (
     <Form {...form}>
@@ -56,12 +55,17 @@ export function UserAuthForm({
       >
         <FormField
           control={form.control}
-          name='personal_id'
+          name='email'
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Identifiant</FormLabel>
+              <FormLabel>Email</FormLabel>
               <FormControl>
-                <Input {...field} />
+                <Input
+                  type='email'
+                  placeholder='nom@exemple.com'
+                  autoComplete='email'
+                  {...field}
+                />
               </FormControl>
               <FormMessage />
             </FormItem>

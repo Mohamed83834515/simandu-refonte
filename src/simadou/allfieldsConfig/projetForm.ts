@@ -54,9 +54,9 @@ export const getProjetFormConfig = (
   acteurs: Acteur[] = [],
   localites: Localite[] = [],
   ugls: UGL[],
-  programmes:Programme[],
-  type_projets:TypeProjet[],
-  personnels:Personnel[],
+  programmes: Programme[],
+  type_projets: TypeProjet[],
+  personnels: Personnel[],
 ): FormConfig => ({
   // ── Étapes déclarées une seule fois ──
   steps: [
@@ -199,7 +199,7 @@ export const getProjetFormConfig = (
       label: 'ONG / OPA',
       type: 'select',
       placeholder: 'Sélectionner une ou plusieurs ONG/OPA',
-      required: false,
+      required: true,
       options: acteurOptionsByCode(acteurs, '07'),
       gridCols: 1,
       formStep: 2,

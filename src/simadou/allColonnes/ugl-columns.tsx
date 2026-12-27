@@ -44,7 +44,7 @@ export const buildUglColumns = (
             id: 'chef_lieu_ugl',
             accessorKey: 'chef_lieu_ugl',
             header: ({ column }) => (
-                <DataTableColumnHeader column={column} title='Zone d’intervention' />
+                <DataTableColumnHeader column={column} title='Chef-lieu' />
             ),
             cell: ({ row }) => {
                 const chefLieu = row.original.chef_lieu_ugl
