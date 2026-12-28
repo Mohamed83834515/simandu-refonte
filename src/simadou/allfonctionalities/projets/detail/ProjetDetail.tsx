@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, getRouteApi } from '@tanstack/react-router'
 import {
   ArrowLeft,
@@ -19,6 +19,7 @@ import {
   CardTitle,
 } from '@/components/ui/card'
 import { useGetProjet } from '@/simadou/allHooks/admin/projetHooks'
+import { useGetPtbasProjet } from '@/simadou/allHooks/admin/ptbaProjetHooks'
 import ProjetDetailTabPanel from './ProjetDetailTabPanel'
 import ProjetMiniProgress from './ProjetMiniProgress'
 import {
@@ -33,13 +34,36 @@ import {
 
 const route = getRouteApi('/_authenticated/projet-programme/projets/$id')
 
-/** Indicateurs démo (branche amadou) — API à brancher. */
-const DEMO_EXECUTION = 67
-const DEMO_DECAISSEMENT = 54
-
 export default function ProjetDetail() {
   const { id } = route.useParams()
   const { data: projet, isLoading, isError } = useGetProjet(id)
+  const { data: ptbas = [] } = useGetPtbasProjet(projet?.code_projet)
+
+  const tauxExecution = useMemo(() => {
+    if (!ptbas.length) return 0
+    const sum = ptbas.reduce(
+      (s, p) => s + (Number(p.taux_execution_ptba) || 0),
+      0
+    )
+    return Math.min(100, Math.round(sum / ptbas.length))
+  }, [ptbas])
+
+  const tauxDecaissement = useMemo(() => {
+    const budgetTotal = Number(projet?.budget_projet) || 0
+    if (budgetTotal > 0) {
+      const montantDecaisseTotal = ptbas.reduce(
+        (s, p) => s + (Number(p.montant_decaisse_ptba) || 0),
+        0
+      )
+      return Math.min(100, Math.round((montantDecaisseTotal / budgetTotal) * 100))
+    }
+    if (!ptbas.length) return 0
+    const sum = ptbas.reduce(
+      (s, p) => s + (Number(p.taux_decaissement_ptba) || 0),
+      0
+    )
+    return Math.min(100, Math.round(sum / ptbas.length))
+  }, [ptbas, projet?.budget_projet])
   const [selectedTab, setSelectedTab] = useState<ProjetDetailTab>(
     projetDetailTabs[0]
   )
@@ -197,7 +221,7 @@ export default function ProjetDetail() {
                       style: 'currency',
                       currency: 'GNF',
                       maximumFractionDigits: 1,
-                    }).format(0)}
+                    }).format(Number(projet.budget_projet) || 0)}
                   </span>
                 </div>
               </div>
@@ -210,11 +234,11 @@ export default function ProjetDetail() {
                       Exécution physique
                     </span>
                     <span className='text-[9px] font-bold text-blue-600'>
-                      {DEMO_EXECUTION}%
+                      {tauxExecution}%
                     </span>
                   </div>
                   <ProjetMiniProgress
-                    value={DEMO_EXECUTION}
+                    value={tauxExecution}
                     colorClassName='bg-blue-500'
                   />
                 </div>
@@ -225,11 +249,11 @@ export default function ProjetDetail() {
                       Décaissement
                     </span>
                     <span className='text-[9px] font-bold text-green-600'>
-                      {DEMO_DECAISSEMENT}%
+                      {tauxDecaissement}%
                     </span>
                   </div>
                   <ProjetMiniProgress
-                    value={DEMO_DECAISSEMENT}
+                    value={tauxDecaissement}
                     colorClassName='bg-green-500'
                   />
                 </div>

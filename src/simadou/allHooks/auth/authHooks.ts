@@ -42,7 +42,8 @@ export function useLogin() {
       // ✅ Mettre à jour le store
       login()
       // data contient probablement l'utilisateur avec niveau_perso
-      const userLevel =   data.personnel.niveau_perso  || 1
+      const userLevel =
+        data?.personnel?.niveau_perso ?? data?.user?.niveau_perso ?? 1
 
       // ✅ Déterminer la redirection selon le niveau
       let redirectPath = search.redirect ?? '/'

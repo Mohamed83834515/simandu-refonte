@@ -105,7 +105,8 @@ export default function ListeProjets() {
 
   // ✅ Filtrer par responsable (niveau 3 uniquement)
   const filteredByResponsable = useMemo(() => {
-    if (userLevel === 3 && nPersonnel) {
+    if (userLevel === 3) {
+      if (!nPersonnel) return []
       return projets.filter((projet) => {
         if (!projet.responsable_projet) return false
         if (typeof projet.responsable_projet === 'number') {
