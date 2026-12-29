@@ -72,10 +72,10 @@ const AvancementDirectionChart: React.FC<AvancementDirectionChartProps> = ({
     if (!filteredData || filteredData.length === 0) return [];
 
     return filteredData
-      .filter((item) => (item.taux_execution_moyen || 0) > 0)
+      .filter((item) => Boolean(item) && (item.taux_execution_moyen || 0) > 0)
       .map((item) => ({
-        service: item.abrege_ugl || item.nom_ugl || 'Non défini',
-        code_ugl: item.code_ugl || '',
+        service: item?.abrege_ugl || item?.nom_ugl || 'Non défini',
+        code_ugl: item?.code_ugl || '',
         nb_ptbas: item.nb_ptbas || 0,
         taux_execution_moyen: item.taux_execution_moyen || 0,
         pourcentage: item.taux_execution_moyen || 0,
