@@ -34,9 +34,11 @@ export const indicateurTacheSchema = z.object({
     .max(50, "Le code ne peut pas dépasser 50 caractères"),
 
   indicateur_cmr: z
-    .number({ message: "L'indicateur CMR est requis" })
-    .int("L'indicateur CMR doit être un entier")
-    .positive("L'indicateur CMR est requis"),
+    .number()
+    .int("L'indicateur doit être un entier")
+    .nonnegative()
+    .nullable()
+    .optional(),
 
   id_activite: z
     .number()

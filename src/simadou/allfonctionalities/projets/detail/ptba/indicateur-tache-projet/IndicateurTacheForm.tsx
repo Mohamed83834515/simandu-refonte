@@ -72,8 +72,7 @@ export default function IndicateurTacheProjetForm({
         resolveUniteIndicateurFormValue(indicateur?.unite_ind_tache) ??
         (undefined as unknown as number),
       indicateur_cmr:
-        resolveIndicateurCmrFormValue(indicateur?.indicateur_cmr) ??
-        (undefined as unknown as number),
+        resolveIndicateurCmrFormValue(indicateur?.indicateur_cmr) ?? null,
       trimestre_1: indicateur?.trimestre_1 || 0,
       trimestre_2: indicateur?.trimestre_2 || 0,
       trimestre_3: indicateur?.trimestre_3 || 0,

@@ -108,7 +108,7 @@ export function buildIndicateurTachePayload(
     intitule_indicateur_tache: data.intitule_indicateur_tache.trim(),
     code_indicateur_ptba: data.code_indicateur_ptba.trim(),
     unite_ind_tache: data.unite_ind_tache,
-    indicateur_cmr: data.indicateur_cmr,
+    indicateur_cmr: data.indicateur_cmr ?? null,
     id_activite: idActivite,
     trimestre_1: data.trimestre_1 ?? 0,
     trimestre_2: data.trimestre_2 ?? 0,

@@ -5,7 +5,7 @@ export interface IndicateurTache extends Record<string, unknown> {
   intitule_indicateur_tache: string;
   unite_ind_tache: number;
   code_indicateur_ptba: string;
-  indicateur_cmr: number; // relation vers IndicateurCmr
+  indicateur_cmr?: number | null; // relation vers IndicateurCmr
   id_activite: number; // relation vers Ptba
   trimestre_1: number;
   trimestre_2: number;
@@ -21,7 +21,7 @@ export interface IndicateurTacheRequest {
   intitule_indicateur_tache: string;
   unite_ind_tache: number;
   code_indicateur_ptba: string;
-  indicateur_cmr: number;
+  indicateur_cmr?: number | null;
   id_activite: number;
   trimestre_1: number;
   trimestre_2: number;

@@ -47,7 +47,7 @@ export function getIndicateurTacheProjetFormConfigForDialog({
       label: 'Indicateur Performance',
       type: 'select',
       placeholder: 'Sélectionner un indicateur de Performance',
-      required: true,
+      required: false,
       options: indicateurPerformanceOptions,
       gridCols: 2,
     },

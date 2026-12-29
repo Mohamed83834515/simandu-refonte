@@ -114,7 +114,7 @@ export default function CoutUnitairePtbaManager({
   const [rows, setRows] = useState<CoutUnitaireRow[]>([])
   const [initialized, setInitialized] = useState(false)
   const [isSaving, setIsSaving] = useState(false)
-  
+
   useEffect(() => {
     if (initialized || isLoading || isFetching) return
     setRows(syncRowsFromItems(coutsUnitaires, modifierPar))
@@ -277,7 +277,7 @@ export default function CoutUnitairePtbaManager({
           <TableHeader>
             <TableRow className='bg-muted/30'>
               <TableHead className='w-20'>Ordre</TableHead>
-              <TableHead className='min-w-48'>Intitulé tâche</TableHead>
+              <TableHead className='min-w-48'>Intitulé rubrique</TableHead>
               <TableHead className='min-w-24'>Unité</TableHead>
               <TableHead className='min-w-28'>Quantité</TableHead>
               <TableHead className='min-w-28'>Prix unitaire (GNF)</TableHead>
@@ -288,7 +288,7 @@ export default function CoutUnitairePtbaManager({
           <TableBody>
             {rows.map((row, index) => {
               const qte = row.quantite_cu || 0
-              const prix = row.prix_unitaire  || 0
+              const prix = row.prix_unitaire || 0
               const ligneTotal = qte * prix
 
               return (
