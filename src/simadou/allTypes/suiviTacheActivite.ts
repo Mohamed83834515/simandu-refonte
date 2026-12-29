@@ -146,7 +146,7 @@ export function contributionAvancementTache(
 
 /**
  * Taux d'avancement global des tâches :
- * somme de `(lot_réalisé × P%) / lot_prévu` pour chaque tâche (0–100).
+ * somme de `(lot_réalisé × P%) / lot_prévu` pour chaque tâche validée (0–100).
  */
 export function tauxAvancementGlobalTaches(
   taches: TacheActivitePtba[],
@@ -157,7 +157,8 @@ export function tauxAvancementGlobalTaches(
   let total = 0;
   for (const tache of taches) {
     const suivi = findSuiviForTache(suivis, tache.id_groupe_tache);
-    const lotRealisee = suivi?.lot_realisee ?? suivi?.proportion_realisee ?? 0;
+    if (!suivi || !parseSuiviValide(suivi.valide)) continue;
+    const lotRealisee = suivi.lot_realisee ?? suivi.proportion_realisee ?? 0;
     total += contributionAvancementTache(tache, lotRealisee);
   }
 
