@@ -36,8 +36,8 @@ export default function ConventionProjetFormDialog({
   const idProjet = projet.id_projet
 
   const partenaireOptions = useMemo(
-    () => buildBailleurOptionsFromSignataires(projet.signataires_projet),
-    [projet.signataires_projet]
+    () => buildBailleurOptionsFromSignataires(projet.partenaires_execution_projet),
+    [projet.partenaires_execution_projet]
   )
 
   const formConfig = useMemo(

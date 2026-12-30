@@ -61,7 +61,7 @@ export function CoutActiviteTable({
     },
     {
       id: 'tache',
-      header: 'Intitulé tâche',
+      header: 'Poste budgétaire',
       accessorFn: (row) => row.cout?.intitule_tache ?? '',
     },
     {

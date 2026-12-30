@@ -35,6 +35,14 @@ type TreeRow = {
   groupKey?: string
 }
 
+function formatTrimestreValue(
+  value: number | string | null | undefined,
+  hasIndicator: boolean
+): string {
+  if (!hasIndicator || value == null || value === '') return ''
+  return Number(value) === 0 ? '-' : String(value)
+}
+
 export function IndicateursTable({
   cadresAnalytiques,
   ptbas,
@@ -70,26 +78,22 @@ export function IndicateursTable({
     {
       id: 't1',
       header: 'T1',
-      accessorFn: (row) =>
-        row.ind?.trimestre_1 != null ? String(row.ind.trimestre_1) : '',
+      accessorFn: (row) => formatTrimestreValue(row.ind?.trimestre_1, !!row.ind),
     },
     {
       id: 't2',
       header: 'T2',
-      accessorFn: (row) =>
-        row.ind?.trimestre_2 != null ? String(row.ind.trimestre_2) : '',
+      accessorFn: (row) => formatTrimestreValue(row.ind?.trimestre_2, !!row.ind),
     },
     {
       id: 't3',
       header: 'T3',
-      accessorFn: (row) =>
-        row.ind?.trimestre_3 != null ? String(row.ind.trimestre_3) : '',
+      accessorFn: (row) => formatTrimestreValue(row.ind?.trimestre_3, !!row.ind),
     },
     {
       id: 't4',
       header: 'T4',
-      accessorFn: (row) =>
-        row.ind?.trimestre_4 != null ? String(row.ind.trimestre_4) : '',
+      accessorFn: (row) => formatTrimestreValue(row.ind?.trimestre_4, !!row.ind),
     },
     ...(showValeurRealisee
       ? [
@@ -267,10 +271,10 @@ export function IndicateursTable({
           ...(unite
             ? [`${unite.definition_ui} (${unite.unite_ui})`]
             : [r.ind?.unite_ind_tache ? String(r.ind.unite_ind_tache) : '']),
-          r.ind?.trimestre_1 != null ? String(r.ind.trimestre_1) : '',
-          r.ind?.trimestre_2 != null ? String(r.ind.trimestre_2) : '',
-          r.ind?.trimestre_3 != null ? String(r.ind.trimestre_3) : '',
-          r.ind?.trimestre_4 != null ? String(r.ind.trimestre_4) : '',
+          formatTrimestreValue(r.ind?.trimestre_1, !!r.ind),
+          formatTrimestreValue(r.ind?.trimestre_2, !!r.ind),
+          formatTrimestreValue(r.ind?.trimestre_3, !!r.ind),
+          formatTrimestreValue(r.ind?.trimestre_4, !!r.ind),
           ...(showValeurRealisee
             ? [
                 r.ind?.valeur_realisee != null
@@ -387,16 +391,16 @@ export function IndicateursTable({
                 </TableCell>
 
                 <TableCell className={cellClassName(3)}>
-                  {row.ind?.trimestre_1 ?? ''}
+                  {formatTrimestreValue(row.ind?.trimestre_1, !!row.ind)}
                 </TableCell>
                 <TableCell className={cellClassName(4)}>
-                  {row.ind?.trimestre_2 ?? ''}
+                  {formatTrimestreValue(row.ind?.trimestre_2, !!row.ind)}
                 </TableCell>
                 <TableCell className={cellClassName(5)}>
-                  {row.ind?.trimestre_3 ?? ''}
+                  {formatTrimestreValue(row.ind?.trimestre_3, !!row.ind)}
                 </TableCell>
                 <TableCell className={cellClassName(6)}>
-                  {row.ind?.trimestre_4 ?? ''}
+                  {formatTrimestreValue(row.ind?.trimestre_4, !!row.ind)}
                 </TableCell>
 
                 {showValeurRealisee && (

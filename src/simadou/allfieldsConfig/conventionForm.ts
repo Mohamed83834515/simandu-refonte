@@ -46,9 +46,9 @@ export const getConventionFormConfig = (
     },
     {
       name: 'partenaire_conv',
-      label: 'Partenaire financier',
+      label: 'Partenaire stratégique',
       type: 'select',
-      placeholder: 'Sélectionner un partenaire financier',
+      placeholder: 'Sélectionner un partenaire stratégique',
       required: false,
       options: partenaireOptions,
       gridCols: 1,
